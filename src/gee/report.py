@@ -188,8 +188,10 @@ def _model_lines(results: dict[str, Any]) -> list[str]:
         ("Seed", _model_value(model, "seed")),
         ("Response format", _model_value(model, "response_format")),
     ]
-    if model.get("ollama_show_available") is False:
-        rows.append(("`ollama show` metadata", "not available; digest/size recorded as unknown"))
+    if model.get("digest") is None and model.get("size_bytes") is None:
+        rows.append(
+            ("Digest/size metadata", "not available from `ollama show` or Ollama `/api/tags`")
+        )
     return _table(["Model property", "Value"], rows)
 
 

@@ -134,8 +134,23 @@ def test_fake_run_writes_dataset_results_and_report(fake_run):
     ).encode("utf-8")
 
 
-def test_fake_mode_does_not_import_the_network_client(fake_run):
-    assert "gee.llm_client" not in sys.modules
+def test_fake_mode_does_not_import_the_network_client(tmp_path):
+    import os
+    import subprocess
+
+    code = f"""
+import sys
+from gee.run import run
+run(['--llm', 'fake', '--n', '2', '--dataset-size', '4', '--bootstrap-resamples', '2',
+     '--data-dir', {str(tmp_path / 'data')!r}, '--results-dir', {str(tmp_path / 'results')!r}])
+assert 'gee.llm_client' not in sys.modules, 'network client imported in fake mode'
+"""
+    env = {name: value for name, value in os.environ.items() if not name.startswith("GEE_")}
+    completed = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, env=env, check=False
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert (tmp_path / "results" / "REPORT.md").is_file()
 
 
 def test_results_provenance_fields(fake_run):

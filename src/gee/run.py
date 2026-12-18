@@ -31,6 +31,7 @@ import hashlib
 import importlib.metadata as _metadata
 import json
 import platform
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Sequence
@@ -134,8 +135,12 @@ def environment_info() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def build_llm_client(mode: str) -> Any:
-    """Create the LLM client for ``mode`` ('fake' or 'real')."""
+def build_llm_client(mode: str, cache_path: str | Path | None = None) -> Any:
+    """Create the LLM client for ``mode`` ('fake' or 'real').
+
+    The real client's responses are cached at ``cache_path`` when given (the
+    runner passes ``<results-dir>/llm_cache.jsonl``).
+    """
     if mode == "fake":
         return FakeLLM()
     if mode == "real":
@@ -144,7 +149,7 @@ def build_llm_client(mode: str) -> Any:
         # LLMClientError with a clear message; there is no fallback to FakeLLM.
         from .llm_client import client_from_env
 
-        return client_from_env()
+        return client_from_env(cache_path=cache_path)
     raise ValueError(f"unknown LLM mode: {mode!r}")
 
 
@@ -221,12 +226,13 @@ def evaluate(
     *,
     n_resamples: int = DEFAULT_BOOTSTRAP_RESAMPLES,
     bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
+    cache_path: str | Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Evaluate regex and LLM systems on ``reports``.
 
     Returns ``(systems_results, llm_provenance)``.
     """
-    client = build_llm_client(llm_mode)
+    client = build_llm_client(llm_mode, cache_path=cache_path)
     model = describe_model(client, llm_mode)
 
     regex = RegexBaseline()
@@ -384,12 +390,15 @@ def run(argv: Sequence[str] | None = None) -> int:
     dataset_digest = hashlib.sha256(dataset_payload).hexdigest()
 
     # 2. Evaluate in memory first: a real-model failure must not leave a
-    #    half-written results/report behind.
+    #    half-written results/report behind.  Real-model replies are cached in
+    #    <results-dir>/llm_cache.jsonl as they arrive, so a rerun is offline.
+    results_dir = Path(args.results_dir)
     systems, llm_info = evaluate(
         evaluated_reports,
         args.llm,
         n_resamples=args.bootstrap_resamples,
         bootstrap_seed=args.bootstrap_seed,
+        cache_path=results_dir / "llm_cache.jsonl",
     )
 
     results = build_results(
@@ -413,7 +422,6 @@ def run(argv: Sequence[str] | None = None) -> int:
 
     # 3. Write dataset, results and report.
     data_dir = Path(args.data_dir)
-    results_dir = Path(args.results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path, sha_path, saved_digest = save_dataset(all_reports, data_dir)
     if saved_digest != dataset_digest:  # pragma: no cover - defensive
@@ -447,7 +455,16 @@ def run(argv: Sequence[str] | None = None) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    return run(argv)
+    """CLI entry point: turn real-client failures into a clear message + exit code."""
+    try:
+        return run(argv)
+    except Exception as exc:  # noqa: BLE001 - re-raised unless it is a client error
+        # Check the defining module without importing gee.llm_client so that
+        # --llm fake never loads the network client module.
+        if type(exc).__module__ == "gee.llm_client":
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        raise
 
 
 if __name__ == "__main__":  # pragma: no cover
