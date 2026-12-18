@@ -60,12 +60,6 @@ CHAR_NOISE_PARAMS: dict[int, tuple[float, int]] = {
 }
 
 NARRATIVE_VERBS = ("recorded", "measured", "reported")
-NARRATIVE_REPEAT_VERBS = (
-    "also recorded",
-    "also measured",
-    "also reported",
-    "separately recorded",
-)
 
 _DATE_START = date(2024, 1, 1)
 _DATE_END = date(2025, 12, 31)
@@ -240,7 +234,7 @@ def _narrative_sentence(e: _Entry, collected: str | None, repeat: bool) -> str:
         bits.append(f"flag: {e.flag}")
     paren = f" ({'; '.join(bits)})" if bits else ""
     if repeat:
-        return f"A repeat measurement {e.verb} {_article(e.test_display)} {e.test_display} level of {value_part}{paren}."
+        return f"{_article(e.test_display, capitalize=True)} {e.test_display} level of {value_part} was also {e.verb}{paren}."
     if collected is not None:
         return f"On {collected}, {_article(e.test_display)} {e.test_display} level of {value_part} was {e.verb}{paren}."
     return f"{_article(e.test_display, capitalize=True)} {e.test_display} level of {value_part} was {e.verb}{paren}."
@@ -490,7 +484,7 @@ def _generate_one(rng: random.Random, noise_level: int, template: str) -> Report
                 unit=unit,
                 reference_range=reference_range,
                 flag=report_flag,
-                verb=rng.choice(NARRATIVE_REPEAT_VERBS),
+                verb=rng.choice(NARRATIVE_VERBS),
             )
         )
 
