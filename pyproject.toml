@@ -18,4 +18,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+# -p no:asyncio: the suite is synchronous; this avoids clashes with an
+# unrelated, incompatible pytest-asyncio plugin installed in some environments.
+addopts = "-q -p no:asyncio"
