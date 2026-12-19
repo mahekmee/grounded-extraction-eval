@@ -1,0 +1,2642 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19T04:50:25+00:00",
+  "arguments": {
+    "llm": "real",
+    "n": 100,
+    "seed": 42,
+    "dataset_size": 300,
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 12345
+  },
+  "dataset": {
+    "generator": "gee.data.generate_dataset",
+    "seed": 42,
+    "size": 300,
+    "evaluated": 100,
+    "report_ids": [
+      "r0000",
+      "r0001",
+      "r0002",
+      "r0003",
+      "r0004",
+      "r0005",
+      "r0006",
+      "r0007",
+      "r0008",
+      "r0009",
+      "r0010",
+      "r0011",
+      "r0012",
+      "r0013",
+      "r0014",
+      "r0015",
+      "r0016",
+      "r0017",
+      "r0018",
+      "r0019",
+      "r0020",
+      "r0021",
+      "r0022",
+      "r0023",
+      "r0024",
+      "r0025",
+      "r0026",
+      "r0027",
+      "r0028",
+      "r0029",
+      "r0030",
+      "r0031",
+      "r0032",
+      "r0033",
+      "r0034",
+      "r0035",
+      "r0036",
+      "r0037",
+      "r0038",
+      "r0039",
+      "r0040",
+      "r0041",
+      "r0042",
+      "r0043",
+      "r0044",
+      "r0045",
+      "r0046",
+      "r0047",
+      "r0048",
+      "r0049",
+      "r0050",
+      "r0051",
+      "r0052",
+      "r0053",
+      "r0054",
+      "r0055",
+      "r0056",
+      "r0057",
+      "r0058",
+      "r0059",
+      "r0060",
+      "r0061",
+      "r0062",
+      "r0063",
+      "r0064",
+      "r0065",
+      "r0066",
+      "r0067",
+      "r0068",
+      "r0069",
+      "r0070",
+      "r0071",
+      "r0072",
+      "r0073",
+      "r0074",
+      "r0075",
+      "r0076",
+      "r0077",
+      "r0078",
+      "r0079",
+      "r0080",
+      "r0081",
+      "r0082",
+      "r0083",
+      "r0084",
+      "r0085",
+      "r0086",
+      "r0087",
+      "r0088",
+      "r0089",
+      "r0090",
+      "r0091",
+      "r0092",
+      "r0093",
+      "r0096",
+      "r0097",
+      "r0099",
+      "r0100",
+      "r0103",
+      "r0104"
+    ],
+    "subset_strategy": "equal quota per noise level (remainder to lower levels), dataset order preserved",
+    "sha256": "c5d3a23cdcdc1f6ab1228e291fb5c8a828e390af79176f673b96eb7f68187317",
+    "evaluated_sha256": "fbabe88efc617597e5184d5932b0d118772749d865b888eead6d8d0da42a285c",
+    "jsonl": "dataset.jsonl",
+    "sha256_file": "dataset.sha256"
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 12345,
+    "unit": "report",
+    "interval": "percentile 95%",
+    "stratum_seed_rule": "overall: seed + 3; noise level k: seed + k"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "gee": "0.1.0",
+      "pytest": "9.2.0",
+      "setuptools": "69.5.1",
+      "wheel": "0.48.0"
+    },
+    "runtime_dependencies": "none (Python standard library only)"
+  },
+  "llm": {
+    "mode": "real",
+    "model": {
+      "kind": "real_model",
+      "name": "qwen2.5:3b",
+      "serving_stack": "Ollama, OpenAI-compatible endpoint",
+      "endpoint": "http://localhost:11434/v1",
+      "temperature": 0.0,
+      "seed": 42,
+      "response_format": "json_object",
+      "timeout_seconds": 120.0,
+      "total_time_cap_seconds": 3600.0,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "size_bytes": 1929912432,
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "architecture": "qwen2",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "ollama_show_available": true,
+      "ollama_tags_available": true,
+      "cache_path": "results\\llm_cache.jsonl"
+    },
+    "scripted_baseline": false,
+    "calls": 100,
+    "parse_errors": 0,
+    "cache": {
+      "hits": 100,
+      "misses": 0,
+      "writes": 0,
+      "entries_loaded": 100
+    }
+  },
+  "systems": {
+    "regex": {
+      "kind": "regex_baseline",
+      "display_name": "Regex baseline",
+      "is_scripted_baseline": false,
+      "raw": {
+        "overall": {
+          "n_reports": 100,
+          "n_items": 700,
+          "counts": {
+            "n_present": 636,
+            "n_correct": 539,
+            "n_answered": 569,
+            "n_covered_present": 566,
+            "n_grounded_answers": 569,
+            "n_null": 43,
+            "n_ambiguous": 21,
+            "n_abstained_null": 43,
+            "n_abstained_ambiguous": 18
+          },
+          "accuracy": 0.8474842767295597,
+          "coverage": 0.889937106918239,
+          "accuracy_on_covered": 0.9522968197879859,
+          "citation_correctness": 1.0,
+          "abstain_precision": 0.46564885496183206,
+          "abstain_recall": 0.953125,
+          "abstain_recall_null": 1.0,
+          "abstain_recall_ambiguous": 0.8571428571428571,
+          "ci": {
+            "accuracy": {
+              "low": 0.795816910417315,
+              "high": 0.8936125525080306,
+              "n_resamples": 1000
+            },
+            "coverage": {
+              "low": 0.8398696145124717,
+              "high": 0.9339622641509434,
+              "n_resamples": 1000
+            },
+            "accuracy_on_covered": {
+              "low": 0.9345446500402252,
+              "high": 0.9682595279793178,
+              "n_resamples": 1000
+            },
+            "citation_correctness": {
+              "low": 1.0,
+              "high": 1.0,
+              "n_resamples": 1000
+            },
+            "abstain_precision": {
+              "low": 0.3607405063291139,
+              "high": 0.6000375939849624,
+              "n_resamples": 1000
+            },
+            "abstain_recall": {
+              "low": 0.8922727272727273,
+              "high": 1.0,
+              "n_resamples": 1000
+            }
+          }
+        },
+        "by_noise": {
+          "0": {
+            "n_reports": 34,
+            "n_items": 238,
+            "counts": {
+              "n_present": 222,
+              "n_correct": 222,
+              "n_answered": 222,
+              "n_covered_present": 222,
+              "n_grounded_answers": 222,
+              "n_null": 11,
+              "n_ambiguous": 5,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 5
+            },
+            "accuracy": 1.0,
+            "coverage": 1.0,
+            "accuracy_on_covered": 1.0,
+            "citation_correctness": 1.0,
+            "abstain_precision": 1.0,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0,
+            "ci": {
+              "accuracy": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "1": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 206,
+              "n_correct": 185,
+              "n_answered": 191,
+              "n_covered_present": 189,
+              "n_grounded_answers": 191,
+              "n_null": 11,
+              "n_ambiguous": 14,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 12
+            },
+            "accuracy": 0.8980582524271845,
+            "coverage": 0.9174757281553398,
+            "accuracy_on_covered": 0.9788359788359788,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.575,
+            "abstain_recall": 0.92,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571,
+            "ci": {
+              "accuracy": {
+                "low": 0.8397665619645917,
+                "high": 0.9434159719175077,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.8571251768033946,
+                "high": 0.9619092755585646,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.9581151832460733,
+                "high": 0.994950129435054,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.43583333333333335,
+                "high": 0.7430357142857141,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.7997916666666667,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "2": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 208,
+              "n_correct": 132,
+              "n_answered": 156,
+              "n_covered_present": 155,
+              "n_grounded_answers": 156,
+              "n_null": 21,
+              "n_ambiguous": 2,
+              "n_abstained_null": 21,
+              "n_abstained_ambiguous": 1
+            },
+            "accuracy": 0.6346153846153846,
+            "coverage": 0.7451923076923077,
+            "accuracy_on_covered": 0.8516129032258064,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.29333333333333333,
+            "abstain_recall": 0.9565217391304348,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.5,
+            "ci": {
+              "accuracy": {
+                "low": 0.5242660100821509,
+                "high": 0.7378640776699029,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.6160864873283938,
+                "high": 0.8578204860143109,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.8100291883748666,
+                "high": 0.8926392915293276,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.17018279892118668,
+                "high": 0.4500707547169811,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.8461538461538461,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          }
+        },
+        "per_field": {
+          "overall": {
+            "test_name": {
+              "n_present": 100,
+              "n_answers": 87,
+              "tp": 84,
+              "fp": 3,
+              "fn": 16,
+              "precision": 0.9655172413793104,
+              "recall": 0.84,
+              "f1": 0.8983957219251336
+            },
+            "value": {
+              "n_present": 78,
+              "n_answers": 74,
+              "tp": 70,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.9459459459459459,
+              "recall": 0.8974358974358975,
+              "f1": 0.9210526315789475
+            },
+            "unit": {
+              "n_present": 95,
+              "n_answers": 87,
+              "tp": 85,
+              "fp": 2,
+              "fn": 10,
+              "precision": 0.9770114942528736,
+              "recall": 0.8947368421052632,
+              "f1": 0.9340659340659342
+            },
+            "reference_range": {
+              "n_present": 93,
+              "n_answers": 79,
+              "tp": 73,
+              "fp": 6,
+              "fn": 20,
+              "precision": 0.9240506329113924,
+              "recall": 0.7849462365591398,
+              "f1": 0.8488372093023255
+            },
+            "abnormal_flag": {
+              "n_present": 93,
+              "n_answers": 82,
+              "tp": 80,
+              "fp": 2,
+              "fn": 13,
+              "precision": 0.975609756097561,
+              "recall": 0.8602150537634409,
+              "f1": 0.9142857142857143
+            },
+            "collection_date": {
+              "n_present": 87,
+              "n_answers": 74,
+              "tp": 73,
+              "fp": 1,
+              "fn": 14,
+              "precision": 0.9864864864864865,
+              "recall": 0.8390804597701149,
+              "f1": 0.906832298136646
+            },
+            "lab_name": {
+              "n_present": 90,
+              "n_answers": 86,
+              "tp": 74,
+              "fp": 12,
+              "fn": 16,
+              "precision": 0.8604651162790697,
+              "recall": 0.8222222222222222,
+              "f1": 0.8409090909090908
+            }
+          },
+          "by_noise": {
+            "0": {
+              "test_name": {
+                "n_present": 34,
+                "n_answers": 34,
+                "tp": 34,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "value": {
+                "n_present": 29,
+                "n_answers": 29,
+                "tp": 29,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "reference_range": {
+                "n_present": 33,
+                "n_answers": 33,
+                "tp": 33,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 30,
+                "tp": 30,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "collection_date": {
+                "n_present": 31,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "lab_name": {
+                "n_present": 34,
+                "n_answers": 34,
+                "tp": 34,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "1": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.9393939393939394,
+                "f1": 0.96875
+              },
+              "value": {
+                "n_present": 19,
+                "n_answers": 21,
+                "tp": 19,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9047619047619048,
+                "recall": 1.0,
+                "f1": 0.9500000000000001
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 30,
+                "tp": 29,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.9666666666666667,
+                "recall": 0.9354838709677419,
+                "f1": 0.9508196721311476
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 26,
+                "tp": 26,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.8666666666666667,
+                "f1": 0.9285714285714286
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 27,
+                "tp": 27,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526316
+              },
+              "collection_date": {
+                "n_present": 32,
+                "n_answers": 27,
+                "tp": 27,
+                "fp": 0,
+                "fn": 5,
+                "precision": 1.0,
+                "recall": 0.84375,
+                "f1": 0.9152542372881356
+              },
+              "lab_name": {
+                "n_present": 31,
+                "n_answers": 29,
+                "tp": 26,
+                "fp": 3,
+                "fn": 5,
+                "precision": 0.896551724137931,
+                "recall": 0.8387096774193549,
+                "f1": 0.8666666666666666
+              }
+            },
+            "2": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 22,
+                "tp": 19,
+                "fp": 3,
+                "fn": 14,
+                "precision": 0.8636363636363636,
+                "recall": 0.5757575757575758,
+                "f1": 0.6909090909090909
+              },
+              "value": {
+                "n_present": 30,
+                "n_answers": 24,
+                "tp": 22,
+                "fp": 2,
+                "fn": 8,
+                "precision": 0.9166666666666666,
+                "recall": 0.7333333333333333,
+                "f1": 0.8148148148148148
+              },
+              "unit": {
+                "n_present": 33,
+                "n_answers": 26,
+                "tp": 25,
+                "fp": 1,
+                "fn": 8,
+                "precision": 0.9615384615384616,
+                "recall": 0.7575757575757576,
+                "f1": 0.8474576271186441
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 20,
+                "tp": 14,
+                "fp": 6,
+                "fn": 16,
+                "precision": 0.7,
+                "recall": 0.4666666666666667,
+                "f1": 0.56
+              },
+              "abnormal_flag": {
+                "n_present": 33,
+                "n_answers": 25,
+                "tp": 23,
+                "fp": 2,
+                "fn": 10,
+                "precision": 0.92,
+                "recall": 0.696969696969697,
+                "f1": 0.793103448275862
+              },
+              "collection_date": {
+                "n_present": 24,
+                "n_answers": 16,
+                "tp": 15,
+                "fp": 1,
+                "fn": 9,
+                "precision": 0.9375,
+                "recall": 0.625,
+                "f1": 0.75
+              },
+              "lab_name": {
+                "n_present": 25,
+                "n_answers": 23,
+                "tp": 14,
+                "fp": 9,
+                "fn": 11,
+                "precision": 0.6086956521739131,
+                "recall": 0.56,
+                "f1": 0.5833333333333334
+              }
+            }
+          }
+        },
+        "by_template": {
+          "compact": {
+            "n_reports": 24,
+            "n_items": 168,
+            "counts": {
+              "n_present": 144,
+              "n_correct": 126,
+              "n_answered": 130,
+              "n_covered_present": 129,
+              "n_grounded_answers": 130,
+              "n_null": 17,
+              "n_ambiguous": 7,
+              "n_abstained_null": 17,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.875,
+            "coverage": 0.8958333333333334,
+            "accuracy_on_covered": 0.9767441860465116,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.6052631578947368,
+            "abstain_recall": 0.9583333333333334,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571
+          },
+          "key_value": {
+            "n_reports": 18,
+            "n_items": 126,
+            "counts": {
+              "n_present": 114,
+              "n_correct": 97,
+              "n_answered": 104,
+              "n_covered_present": 104,
+              "n_grounded_answers": 104,
+              "n_null": 9,
+              "n_ambiguous": 3,
+              "n_abstained_null": 9,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.8508771929824561,
+            "coverage": 0.9122807017543859,
+            "accuracy_on_covered": 0.9326923076923077,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.5454545454545454,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          },
+          "narrative": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 190,
+              "n_correct": 150,
+              "n_answered": 160,
+              "n_covered_present": 158,
+              "n_grounded_answers": 160,
+              "n_null": 5,
+              "n_ambiguous": 8,
+              "n_abstained_null": 5,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.7894736842105263,
+            "coverage": 0.8315789473684211,
+            "accuracy_on_covered": 0.9493670886075949,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.2558139534883721,
+            "abstain_recall": 0.8461538461538461,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.75
+          },
+          "table": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 188,
+              "n_correct": 166,
+              "n_answered": 175,
+              "n_covered_present": 175,
+              "n_grounded_answers": 175,
+              "n_null": 12,
+              "n_ambiguous": 3,
+              "n_abstained_null": 12,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.8829787234042553,
+            "coverage": 0.9308510638297872,
+            "accuracy_on_covered": 0.9485714285714286,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.5357142857142857,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          }
+        },
+        "n_rejected": 0,
+        "rejections": {}
+      },
+      "verified": {
+        "overall": {
+          "n_reports": 100,
+          "n_items": 700,
+          "counts": {
+            "n_present": 636,
+            "n_correct": 539,
+            "n_answered": 569,
+            "n_covered_present": 566,
+            "n_grounded_answers": 569,
+            "n_null": 43,
+            "n_ambiguous": 21,
+            "n_abstained_null": 43,
+            "n_abstained_ambiguous": 18
+          },
+          "accuracy": 0.8474842767295597,
+          "coverage": 0.889937106918239,
+          "accuracy_on_covered": 0.9522968197879859,
+          "citation_correctness": 1.0,
+          "abstain_precision": 0.46564885496183206,
+          "abstain_recall": 0.953125,
+          "abstain_recall_null": 1.0,
+          "abstain_recall_ambiguous": 0.8571428571428571,
+          "ci": {
+            "accuracy": {
+              "low": 0.795816910417315,
+              "high": 0.8936125525080306,
+              "n_resamples": 1000
+            },
+            "coverage": {
+              "low": 0.8398696145124717,
+              "high": 0.9339622641509434,
+              "n_resamples": 1000
+            },
+            "accuracy_on_covered": {
+              "low": 0.9345446500402252,
+              "high": 0.9682595279793178,
+              "n_resamples": 1000
+            },
+            "citation_correctness": {
+              "low": 1.0,
+              "high": 1.0,
+              "n_resamples": 1000
+            },
+            "abstain_precision": {
+              "low": 0.3607405063291139,
+              "high": 0.6000375939849624,
+              "n_resamples": 1000
+            },
+            "abstain_recall": {
+              "low": 0.8922727272727273,
+              "high": 1.0,
+              "n_resamples": 1000
+            }
+          }
+        },
+        "by_noise": {
+          "0": {
+            "n_reports": 34,
+            "n_items": 238,
+            "counts": {
+              "n_present": 222,
+              "n_correct": 222,
+              "n_answered": 222,
+              "n_covered_present": 222,
+              "n_grounded_answers": 222,
+              "n_null": 11,
+              "n_ambiguous": 5,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 5
+            },
+            "accuracy": 1.0,
+            "coverage": 1.0,
+            "accuracy_on_covered": 1.0,
+            "citation_correctness": 1.0,
+            "abstain_precision": 1.0,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0,
+            "ci": {
+              "accuracy": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "1": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 206,
+              "n_correct": 185,
+              "n_answered": 191,
+              "n_covered_present": 189,
+              "n_grounded_answers": 191,
+              "n_null": 11,
+              "n_ambiguous": 14,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 12
+            },
+            "accuracy": 0.8980582524271845,
+            "coverage": 0.9174757281553398,
+            "accuracy_on_covered": 0.9788359788359788,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.575,
+            "abstain_recall": 0.92,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571,
+            "ci": {
+              "accuracy": {
+                "low": 0.8397665619645917,
+                "high": 0.9434159719175077,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.8571251768033946,
+                "high": 0.9619092755585646,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.9581151832460733,
+                "high": 0.994950129435054,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.43583333333333335,
+                "high": 0.7430357142857141,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.7997916666666667,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "2": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 208,
+              "n_correct": 132,
+              "n_answered": 156,
+              "n_covered_present": 155,
+              "n_grounded_answers": 156,
+              "n_null": 21,
+              "n_ambiguous": 2,
+              "n_abstained_null": 21,
+              "n_abstained_ambiguous": 1
+            },
+            "accuracy": 0.6346153846153846,
+            "coverage": 0.7451923076923077,
+            "accuracy_on_covered": 0.8516129032258064,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.29333333333333333,
+            "abstain_recall": 0.9565217391304348,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.5,
+            "ci": {
+              "accuracy": {
+                "low": 0.5242660100821509,
+                "high": 0.7378640776699029,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.6160864873283938,
+                "high": 0.8578204860143109,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.8100291883748666,
+                "high": 0.8926392915293276,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.17018279892118668,
+                "high": 0.4500707547169811,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.8461538461538461,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          }
+        },
+        "per_field": {
+          "overall": {
+            "test_name": {
+              "n_present": 100,
+              "n_answers": 87,
+              "tp": 84,
+              "fp": 3,
+              "fn": 16,
+              "precision": 0.9655172413793104,
+              "recall": 0.84,
+              "f1": 0.8983957219251336
+            },
+            "value": {
+              "n_present": 78,
+              "n_answers": 74,
+              "tp": 70,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.9459459459459459,
+              "recall": 0.8974358974358975,
+              "f1": 0.9210526315789475
+            },
+            "unit": {
+              "n_present": 95,
+              "n_answers": 87,
+              "tp": 85,
+              "fp": 2,
+              "fn": 10,
+              "precision": 0.9770114942528736,
+              "recall": 0.8947368421052632,
+              "f1": 0.9340659340659342
+            },
+            "reference_range": {
+              "n_present": 93,
+              "n_answers": 79,
+              "tp": 73,
+              "fp": 6,
+              "fn": 20,
+              "precision": 0.9240506329113924,
+              "recall": 0.7849462365591398,
+              "f1": 0.8488372093023255
+            },
+            "abnormal_flag": {
+              "n_present": 93,
+              "n_answers": 82,
+              "tp": 80,
+              "fp": 2,
+              "fn": 13,
+              "precision": 0.975609756097561,
+              "recall": 0.8602150537634409,
+              "f1": 0.9142857142857143
+            },
+            "collection_date": {
+              "n_present": 87,
+              "n_answers": 74,
+              "tp": 73,
+              "fp": 1,
+              "fn": 14,
+              "precision": 0.9864864864864865,
+              "recall": 0.8390804597701149,
+              "f1": 0.906832298136646
+            },
+            "lab_name": {
+              "n_present": 90,
+              "n_answers": 86,
+              "tp": 74,
+              "fp": 12,
+              "fn": 16,
+              "precision": 0.8604651162790697,
+              "recall": 0.8222222222222222,
+              "f1": 0.8409090909090908
+            }
+          },
+          "by_noise": {
+            "0": {
+              "test_name": {
+                "n_present": 34,
+                "n_answers": 34,
+                "tp": 34,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "value": {
+                "n_present": 29,
+                "n_answers": 29,
+                "tp": 29,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "reference_range": {
+                "n_present": 33,
+                "n_answers": 33,
+                "tp": 33,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 30,
+                "tp": 30,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "collection_date": {
+                "n_present": 31,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "lab_name": {
+                "n_present": 34,
+                "n_answers": 34,
+                "tp": 34,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "1": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 31,
+                "tp": 31,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.9393939393939394,
+                "f1": 0.96875
+              },
+              "value": {
+                "n_present": 19,
+                "n_answers": 21,
+                "tp": 19,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9047619047619048,
+                "recall": 1.0,
+                "f1": 0.9500000000000001
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 30,
+                "tp": 29,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.9666666666666667,
+                "recall": 0.9354838709677419,
+                "f1": 0.9508196721311476
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 26,
+                "tp": 26,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.8666666666666667,
+                "f1": 0.9285714285714286
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 27,
+                "tp": 27,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526316
+              },
+              "collection_date": {
+                "n_present": 32,
+                "n_answers": 27,
+                "tp": 27,
+                "fp": 0,
+                "fn": 5,
+                "precision": 1.0,
+                "recall": 0.84375,
+                "f1": 0.9152542372881356
+              },
+              "lab_name": {
+                "n_present": 31,
+                "n_answers": 29,
+                "tp": 26,
+                "fp": 3,
+                "fn": 5,
+                "precision": 0.896551724137931,
+                "recall": 0.8387096774193549,
+                "f1": 0.8666666666666666
+              }
+            },
+            "2": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 22,
+                "tp": 19,
+                "fp": 3,
+                "fn": 14,
+                "precision": 0.8636363636363636,
+                "recall": 0.5757575757575758,
+                "f1": 0.6909090909090909
+              },
+              "value": {
+                "n_present": 30,
+                "n_answers": 24,
+                "tp": 22,
+                "fp": 2,
+                "fn": 8,
+                "precision": 0.9166666666666666,
+                "recall": 0.7333333333333333,
+                "f1": 0.8148148148148148
+              },
+              "unit": {
+                "n_present": 33,
+                "n_answers": 26,
+                "tp": 25,
+                "fp": 1,
+                "fn": 8,
+                "precision": 0.9615384615384616,
+                "recall": 0.7575757575757576,
+                "f1": 0.8474576271186441
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 20,
+                "tp": 14,
+                "fp": 6,
+                "fn": 16,
+                "precision": 0.7,
+                "recall": 0.4666666666666667,
+                "f1": 0.56
+              },
+              "abnormal_flag": {
+                "n_present": 33,
+                "n_answers": 25,
+                "tp": 23,
+                "fp": 2,
+                "fn": 10,
+                "precision": 0.92,
+                "recall": 0.696969696969697,
+                "f1": 0.793103448275862
+              },
+              "collection_date": {
+                "n_present": 24,
+                "n_answers": 16,
+                "tp": 15,
+                "fp": 1,
+                "fn": 9,
+                "precision": 0.9375,
+                "recall": 0.625,
+                "f1": 0.75
+              },
+              "lab_name": {
+                "n_present": 25,
+                "n_answers": 23,
+                "tp": 14,
+                "fp": 9,
+                "fn": 11,
+                "precision": 0.6086956521739131,
+                "recall": 0.56,
+                "f1": 0.5833333333333334
+              }
+            }
+          }
+        },
+        "by_template": {
+          "compact": {
+            "n_reports": 24,
+            "n_items": 168,
+            "counts": {
+              "n_present": 144,
+              "n_correct": 126,
+              "n_answered": 130,
+              "n_covered_present": 129,
+              "n_grounded_answers": 130,
+              "n_null": 17,
+              "n_ambiguous": 7,
+              "n_abstained_null": 17,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.875,
+            "coverage": 0.8958333333333334,
+            "accuracy_on_covered": 0.9767441860465116,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.6052631578947368,
+            "abstain_recall": 0.9583333333333334,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571
+          },
+          "key_value": {
+            "n_reports": 18,
+            "n_items": 126,
+            "counts": {
+              "n_present": 114,
+              "n_correct": 97,
+              "n_answered": 104,
+              "n_covered_present": 104,
+              "n_grounded_answers": 104,
+              "n_null": 9,
+              "n_ambiguous": 3,
+              "n_abstained_null": 9,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.8508771929824561,
+            "coverage": 0.9122807017543859,
+            "accuracy_on_covered": 0.9326923076923077,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.5454545454545454,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          },
+          "narrative": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 190,
+              "n_correct": 150,
+              "n_answered": 160,
+              "n_covered_present": 158,
+              "n_grounded_answers": 160,
+              "n_null": 5,
+              "n_ambiguous": 8,
+              "n_abstained_null": 5,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.7894736842105263,
+            "coverage": 0.8315789473684211,
+            "accuracy_on_covered": 0.9493670886075949,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.2558139534883721,
+            "abstain_recall": 0.8461538461538461,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.75
+          },
+          "table": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 188,
+              "n_correct": 166,
+              "n_answered": 175,
+              "n_covered_present": 175,
+              "n_grounded_answers": 175,
+              "n_null": 12,
+              "n_ambiguous": 3,
+              "n_abstained_null": 12,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.8829787234042553,
+            "coverage": 0.9308510638297872,
+            "accuracy_on_covered": 0.9485714285714286,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.5357142857142857,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          }
+        },
+        "n_rejected": 0,
+        "rejections": {}
+      }
+    },
+    "llm": {
+      "kind": "real_llm",
+      "display_name": "LLM extractor (qwen2.5:3b)",
+      "is_scripted_baseline": false,
+      "raw": {
+        "overall": {
+          "n_reports": 100,
+          "n_items": 700,
+          "counts": {
+            "n_present": 636,
+            "n_correct": 71,
+            "n_answered": 114,
+            "n_covered_present": 106,
+            "n_grounded_answers": 97,
+            "n_null": 43,
+            "n_ambiguous": 21,
+            "n_abstained_null": 42,
+            "n_abstained_ambiguous": 14
+          },
+          "accuracy": 0.11163522012578617,
+          "coverage": 0.16666666666666666,
+          "accuracy_on_covered": 0.6698113207547169,
+          "citation_correctness": 0.8508771929824561,
+          "abstain_precision": 0.09556313993174062,
+          "abstain_recall": 0.875,
+          "abstain_recall_null": 0.9767441860465116,
+          "abstain_recall_ambiguous": 0.6666666666666666,
+          "ci": {
+            "accuracy": {
+              "low": 0.09493498631808965,
+              "high": 0.1298955435854416,
+              "n_resamples": 1000
+            },
+            "coverage": {
+              "low": 0.14528154696024848,
+              "high": 0.19011548686244203,
+              "n_resamples": 1000
+            },
+            "accuracy_on_covered": {
+              "low": 0.603448275862069,
+              "high": 0.73959375,
+              "n_resamples": 1000
+            },
+            "citation_correctness": {
+              "low": 0.7747450280469148,
+              "high": 0.9193798172994575,
+              "n_resamples": 1000
+            },
+            "abstain_precision": {
+              "low": 0.07494788207778709,
+              "high": 0.11784749488237861,
+              "n_resamples": 1000
+            },
+            "abstain_recall": {
+              "low": 0.7931034482758621,
+              "high": 0.9482758620689655,
+              "n_resamples": 1000
+            }
+          }
+        },
+        "by_noise": {
+          "0": {
+            "n_reports": 34,
+            "n_items": 238,
+            "counts": {
+              "n_present": 222,
+              "n_correct": 29,
+              "n_answered": 44,
+              "n_covered_present": 43,
+              "n_grounded_answers": 39,
+              "n_null": 11,
+              "n_ambiguous": 5,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 4
+            },
+            "accuracy": 0.13063063063063063,
+            "coverage": 0.19369369369369369,
+            "accuracy_on_covered": 0.6744186046511628,
+            "citation_correctness": 0.8863636363636364,
+            "abstain_precision": 0.07731958762886598,
+            "abstain_recall": 0.9375,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8,
+            "ci": {
+              "accuracy": {
+                "low": 0.09458398981941583,
+                "high": 0.16591928251121077,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.1576399830323597,
+                "high": 0.23079545454545453,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.5555555555555556,
+                "high": 0.7843137254901961,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 0.75,
+                "high": 0.9787234042553191,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.05023875596889923,
+                "high": 0.10527708159287105,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.7857142857142857,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "1": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 206,
+              "n_correct": 20,
+              "n_answered": 30,
+              "n_covered_present": 25,
+              "n_grounded_answers": 25,
+              "n_null": 11,
+              "n_ambiguous": 14,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 9
+            },
+            "accuracy": 0.0970873786407767,
+            "coverage": 0.12135922330097088,
+            "accuracy_on_covered": 0.8,
+            "citation_correctness": 0.8333333333333334,
+            "abstain_precision": 0.09950248756218906,
+            "abstain_recall": 0.8,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.6428571428571429,
+            "ci": {
+              "accuracy": {
+                "low": 0.07317073170731707,
+                "high": 0.12135922330097088,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.09090909090909091,
+                "high": 0.1509433962264151,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.6785714285714286,
+                "high": 0.9474342105263157,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 0.6666666666666666,
+                "high": 0.967741935483871,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.06121672019061432,
+                "high": 0.13793103448275862,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.6190476190476191,
+                "high": 0.9445833333333332,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "2": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 208,
+              "n_correct": 22,
+              "n_answered": 40,
+              "n_covered_present": 38,
+              "n_grounded_answers": 33,
+              "n_null": 21,
+              "n_ambiguous": 2,
+              "n_abstained_null": 20,
+              "n_abstained_ambiguous": 1
+            },
+            "accuracy": 0.10576923076923077,
+            "coverage": 0.18269230769230768,
+            "accuracy_on_covered": 0.5789473684210527,
+            "citation_correctness": 0.825,
+            "abstain_precision": 0.1099476439790576,
+            "abstain_recall": 0.9130434782608695,
+            "abstain_recall_null": 0.9523809523809523,
+            "abstain_recall_ambiguous": 0.5,
+            "ci": {
+              "accuracy": {
+                "low": 0.07906061584840654,
+                "high": 0.1310740904187506,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.14492584315318977,
+                "high": 0.22274881516587677,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.4614864864864865,
+                "high": 0.7058823529411765,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 0.6943910256410256,
+                "high": 0.9459459459459459,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.06564015151515153,
+                "high": 0.15736661333039065,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.8,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          }
+        },
+        "per_field": {
+          "overall": {
+            "test_name": {
+              "n_present": 100,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 100,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "value": {
+              "n_present": 78,
+              "n_answers": 80,
+              "tp": 38,
+              "fp": 42,
+              "fn": 40,
+              "precision": 0.475,
+              "recall": 0.48717948717948717,
+              "f1": 0.4810126582278481
+            },
+            "unit": {
+              "n_present": 95,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 95,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reference_range": {
+              "n_present": 93,
+              "n_answers": 32,
+              "tp": 31,
+              "fp": 1,
+              "fn": 62,
+              "precision": 0.96875,
+              "recall": 0.3333333333333333,
+              "f1": 0.496
+            },
+            "abnormal_flag": {
+              "n_present": 93,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 93,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "collection_date": {
+              "n_present": 87,
+              "n_answers": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 85,
+              "precision": 1.0,
+              "recall": 0.022988505747126436,
+              "f1": 0.0449438202247191
+            },
+            "lab_name": {
+              "n_present": 90,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 90,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "by_noise": {
+            "0": {
+              "test_name": {
+                "n_present": 34,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 34,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 29,
+                "n_answers": 30,
+                "tp": 15,
+                "fp": 15,
+                "fn": 14,
+                "precision": 0.5,
+                "recall": 0.5172413793103449,
+                "f1": 0.5084745762711865
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 33,
+                "n_answers": 12,
+                "tp": 12,
+                "fp": 0,
+                "fn": 21,
+                "precision": 1.0,
+                "recall": 0.36363636363636365,
+                "f1": 0.5333333333333333
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 30,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 31,
+                "n_answers": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 29,
+                "precision": 1.0,
+                "recall": 0.06451612903225806,
+                "f1": 0.12121212121212122
+              },
+              "lab_name": {
+                "n_present": 34,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 34,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "1": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 19,
+                "n_answers": 22,
+                "tp": 12,
+                "fp": 10,
+                "fn": 7,
+                "precision": 0.5454545454545454,
+                "recall": 0.631578947368421,
+                "f1": 0.5853658536585366
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 8,
+                "tp": 8,
+                "fp": 0,
+                "fn": 22,
+                "precision": 1.0,
+                "recall": 0.26666666666666666,
+                "f1": 0.4210526315789474
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 30,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 32,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 32,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "lab_name": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "2": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 30,
+                "n_answers": 28,
+                "tp": 11,
+                "fp": 17,
+                "fn": 19,
+                "precision": 0.39285714285714285,
+                "recall": 0.36666666666666664,
+                "f1": 0.3793103448275862
+              },
+              "unit": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 12,
+                "tp": 11,
+                "fp": 1,
+                "fn": 19,
+                "precision": 0.9166666666666666,
+                "recall": 0.36666666666666664,
+                "f1": 0.5238095238095238
+              },
+              "abnormal_flag": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 24,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 24,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "lab_name": {
+                "n_present": 25,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 25,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "by_template": {
+          "compact": {
+            "n_reports": 24,
+            "n_items": 168,
+            "counts": {
+              "n_present": 144,
+              "n_correct": 11,
+              "n_answered": 26,
+              "n_covered_present": 25,
+              "n_grounded_answers": 26,
+              "n_null": 17,
+              "n_ambiguous": 7,
+              "n_abstained_null": 17,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.0763888888888889,
+            "coverage": 0.1736111111111111,
+            "accuracy_on_covered": 0.44,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.1619718309859155,
+            "abstain_recall": 0.9583333333333334,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571
+          },
+          "key_value": {
+            "n_reports": 18,
+            "n_items": 126,
+            "counts": {
+              "n_present": 114,
+              "n_correct": 17,
+              "n_answered": 18,
+              "n_covered_present": 17,
+              "n_grounded_answers": 17,
+              "n_null": 9,
+              "n_ambiguous": 3,
+              "n_abstained_null": 8,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.14912280701754385,
+            "coverage": 0.14912280701754385,
+            "accuracy_on_covered": 1.0,
+            "citation_correctness": 0.9444444444444444,
+            "abstain_precision": 0.10185185185185185,
+            "abstain_recall": 0.9166666666666666,
+            "abstain_recall_null": 0.8888888888888888,
+            "abstain_recall_ambiguous": 1.0
+          },
+          "narrative": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 190,
+              "n_correct": 17,
+              "n_answered": 42,
+              "n_covered_present": 37,
+              "n_grounded_answers": 36,
+              "n_null": 5,
+              "n_ambiguous": 8,
+              "n_abstained_null": 5,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.08947368421052632,
+            "coverage": 0.19473684210526315,
+            "accuracy_on_covered": 0.4594594594594595,
+            "citation_correctness": 0.8571428571428571,
+            "abstain_precision": 0.049689440993788817,
+            "abstain_recall": 0.6153846153846154,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.375
+          },
+          "table": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 188,
+              "n_correct": 26,
+              "n_answered": 28,
+              "n_covered_present": 27,
+              "n_grounded_answers": 18,
+              "n_null": 12,
+              "n_ambiguous": 3,
+              "n_abstained_null": 12,
+              "n_abstained_ambiguous": 2
+            },
+            "accuracy": 0.13829787234042554,
+            "coverage": 0.14361702127659576,
+            "accuracy_on_covered": 0.9629629629629629,
+            "citation_correctness": 0.6428571428571429,
+            "abstain_precision": 0.08,
+            "abstain_recall": 0.9333333333333333,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.6666666666666666
+          }
+        },
+        "n_rejected": 0,
+        "rejections": {}
+      },
+      "verified": {
+        "overall": {
+          "n_reports": 100,
+          "n_items": 700,
+          "counts": {
+            "n_present": 636,
+            "n_correct": 59,
+            "n_answered": 97,
+            "n_covered_present": 93,
+            "n_grounded_answers": 97,
+            "n_null": 43,
+            "n_ambiguous": 21,
+            "n_abstained_null": 43,
+            "n_abstained_ambiguous": 17
+          },
+          "accuracy": 0.09276729559748427,
+          "coverage": 0.14622641509433962,
+          "accuracy_on_covered": 0.6344086021505376,
+          "citation_correctness": 1.0,
+          "abstain_precision": 0.09950248756218906,
+          "abstain_recall": 0.9375,
+          "abstain_recall_null": 1.0,
+          "abstain_recall_ambiguous": 0.8095238095238095,
+          "ci": {
+            "accuracy": {
+              "low": 0.07547950309963648,
+              "high": 0.11287758346581876,
+              "n_resamples": 1000
+            },
+            "coverage": {
+              "low": 0.12345093909074951,
+              "high": 0.16982385023584903,
+              "n_resamples": 1000
+            },
+            "accuracy_on_covered": {
+              "low": 0.5555253623188406,
+              "high": 0.7142857142857143,
+              "n_resamples": 1000
+            },
+            "citation_correctness": {
+              "low": 1.0,
+              "high": 1.0,
+              "n_resamples": 1000
+            },
+            "abstain_precision": {
+              "low": 0.0777027027027027,
+              "high": 0.12255328748414789,
+              "n_resamples": 1000
+            },
+            "abstain_recall": {
+              "low": 0.875,
+              "high": 0.9855072463768116,
+              "n_resamples": 1000
+            }
+          }
+        },
+        "by_noise": {
+          "0": {
+            "n_reports": 34,
+            "n_items": 238,
+            "counts": {
+              "n_present": 222,
+              "n_correct": 25,
+              "n_answered": 39,
+              "n_covered_present": 39,
+              "n_grounded_answers": 39,
+              "n_null": 11,
+              "n_ambiguous": 5,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 5
+            },
+            "accuracy": 0.11261261261261261,
+            "coverage": 0.17567567567567569,
+            "accuracy_on_covered": 0.6410256410256411,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.08040201005025126,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0,
+            "ci": {
+              "accuracy": {
+                "low": 0.0758844246031746,
+                "high": 0.14933823529411763,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.13302041893318178,
+                "high": 0.21860828488372094,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.5151105651105651,
+                "high": 0.7567772317772318,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.05392156862745098,
+                "high": 0.107147212543554,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "1": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 206,
+              "n_correct": 17,
+              "n_answered": 25,
+              "n_covered_present": 22,
+              "n_grounded_answers": 25,
+              "n_null": 11,
+              "n_ambiguous": 14,
+              "n_abstained_null": 11,
+              "n_abstained_ambiguous": 11
+            },
+            "accuracy": 0.0825242718446602,
+            "coverage": 0.10679611650485436,
+            "accuracy_on_covered": 0.7727272727272727,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.10679611650485436,
+            "abstain_recall": 0.88,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.7857142857142857,
+            "ci": {
+              "accuracy": {
+                "low": 0.05825242718446602,
+                "high": 0.10784313725490197,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.07423922539312755,
+                "high": 0.1401153296591141,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.64,
+                "high": 0.9375,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.07139285714285715,
+                "high": 0.14553990610328638,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.7391304347826086,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          },
+          "2": {
+            "n_reports": 33,
+            "n_items": 231,
+            "counts": {
+              "n_present": 208,
+              "n_correct": 17,
+              "n_answered": 33,
+              "n_covered_present": 32,
+              "n_grounded_answers": 33,
+              "n_null": 21,
+              "n_ambiguous": 2,
+              "n_abstained_null": 21,
+              "n_abstained_ambiguous": 1
+            },
+            "accuracy": 0.08173076923076923,
+            "coverage": 0.15384615384615385,
+            "accuracy_on_covered": 0.53125,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.1111111111111111,
+            "abstain_recall": 0.9565217391304348,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.5,
+            "ci": {
+              "accuracy": {
+                "low": 0.05339805825242718,
+                "high": 0.11057692307692307,
+                "n_resamples": 1000
+              },
+              "coverage": {
+                "low": 0.1148286949651025,
+                "high": 0.1940600568585643,
+                "n_resamples": 1000
+              },
+              "accuracy_on_covered": {
+                "low": 0.3870967741935484,
+                "high": 0.6666666666666666,
+                "n_resamples": 1000
+              },
+              "citation_correctness": {
+                "low": 1.0,
+                "high": 1.0,
+                "n_resamples": 1000
+              },
+              "abstain_precision": {
+                "low": 0.06530237822777253,
+                "high": 0.15816957971307335,
+                "n_resamples": 1000
+              },
+              "abstain_recall": {
+                "low": 0.8461538461538461,
+                "high": 1.0,
+                "n_resamples": 1000
+              }
+            }
+          }
+        },
+        "per_field": {
+          "overall": {
+            "test_name": {
+              "n_present": 100,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 100,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "value": {
+              "n_present": 78,
+              "n_answers": 68,
+              "tp": 31,
+              "fp": 37,
+              "fn": 47,
+              "precision": 0.45588235294117646,
+              "recall": 0.3974358974358974,
+              "f1": 0.4246575342465754
+            },
+            "unit": {
+              "n_present": 95,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 95,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reference_range": {
+              "n_present": 93,
+              "n_answers": 27,
+              "tp": 26,
+              "fp": 1,
+              "fn": 67,
+              "precision": 0.9629629629629629,
+              "recall": 0.27956989247311825,
+              "f1": 0.43333333333333324
+            },
+            "abnormal_flag": {
+              "n_present": 93,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 93,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "collection_date": {
+              "n_present": 87,
+              "n_answers": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 85,
+              "precision": 1.0,
+              "recall": 0.022988505747126436,
+              "f1": 0.0449438202247191
+            },
+            "lab_name": {
+              "n_present": 90,
+              "n_answers": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 90,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "by_noise": {
+            "0": {
+              "test_name": {
+                "n_present": 34,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 34,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 29,
+                "n_answers": 26,
+                "tp": 12,
+                "fp": 14,
+                "fn": 17,
+                "precision": 0.46153846153846156,
+                "recall": 0.41379310344827586,
+                "f1": 0.43636363636363634
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 33,
+                "n_answers": 11,
+                "tp": 11,
+                "fp": 0,
+                "fn": 22,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 30,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 31,
+                "n_answers": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 29,
+                "precision": 1.0,
+                "recall": 0.06451612903225806,
+                "f1": 0.12121212121212122
+              },
+              "lab_name": {
+                "n_present": 34,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 34,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "1": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 19,
+                "n_answers": 18,
+                "tp": 10,
+                "fp": 8,
+                "fn": 9,
+                "precision": 0.5555555555555556,
+                "recall": 0.5263157894736842,
+                "f1": 0.5405405405405405
+              },
+              "unit": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 23,
+                "precision": 1.0,
+                "recall": 0.23333333333333334,
+                "f1": 0.37837837837837834
+              },
+              "abnormal_flag": {
+                "n_present": 30,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 30,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 32,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 32,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "lab_name": {
+                "n_present": 31,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 31,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "2": {
+              "test_name": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "value": {
+                "n_present": 30,
+                "n_answers": 24,
+                "tp": 9,
+                "fp": 15,
+                "fn": 21,
+                "precision": 0.375,
+                "recall": 0.3,
+                "f1": 0.33333333333333326
+              },
+              "unit": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reference_range": {
+                "n_present": 30,
+                "n_answers": 9,
+                "tp": 8,
+                "fp": 1,
+                "fn": 22,
+                "precision": 0.8888888888888888,
+                "recall": 0.26666666666666666,
+                "f1": 0.41025641025641024
+              },
+              "abnormal_flag": {
+                "n_present": 33,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 33,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "collection_date": {
+                "n_present": 24,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 24,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "lab_name": {
+                "n_present": 25,
+                "n_answers": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 25,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "by_template": {
+          "compact": {
+            "n_reports": 24,
+            "n_items": 168,
+            "counts": {
+              "n_present": 144,
+              "n_correct": 11,
+              "n_answered": 26,
+              "n_covered_present": 25,
+              "n_grounded_answers": 26,
+              "n_null": 17,
+              "n_ambiguous": 7,
+              "n_abstained_null": 17,
+              "n_abstained_ambiguous": 6
+            },
+            "accuracy": 0.0763888888888889,
+            "coverage": 0.1736111111111111,
+            "accuracy_on_covered": 0.44,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.1619718309859155,
+            "abstain_recall": 0.9583333333333334,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.8571428571428571
+          },
+          "key_value": {
+            "n_reports": 18,
+            "n_items": 126,
+            "counts": {
+              "n_present": 114,
+              "n_correct": 17,
+              "n_answered": 17,
+              "n_covered_present": 17,
+              "n_grounded_answers": 17,
+              "n_null": 9,
+              "n_ambiguous": 3,
+              "n_abstained_null": 9,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.14912280701754385,
+            "coverage": 0.14912280701754385,
+            "accuracy_on_covered": 1.0,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.11009174311926606,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          },
+          "narrative": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 190,
+              "n_correct": 13,
+              "n_answered": 36,
+              "n_covered_present": 33,
+              "n_grounded_answers": 36,
+              "n_null": 5,
+              "n_ambiguous": 8,
+              "n_abstained_null": 5,
+              "n_abstained_ambiguous": 5
+            },
+            "accuracy": 0.06842105263157895,
+            "coverage": 0.1736842105263158,
+            "accuracy_on_covered": 0.3939393939393939,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.059880239520958084,
+            "abstain_recall": 0.7692307692307693,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 0.625
+          },
+          "table": {
+            "n_reports": 29,
+            "n_items": 203,
+            "counts": {
+              "n_present": 188,
+              "n_correct": 18,
+              "n_answered": 18,
+              "n_covered_present": 18,
+              "n_grounded_answers": 18,
+              "n_null": 12,
+              "n_ambiguous": 3,
+              "n_abstained_null": 12,
+              "n_abstained_ambiguous": 3
+            },
+            "accuracy": 0.09574468085106383,
+            "coverage": 0.09574468085106383,
+            "accuracy_on_covered": 1.0,
+            "citation_correctness": 1.0,
+            "abstain_precision": 0.08108108108108109,
+            "abstain_recall": 1.0,
+            "abstain_recall_null": 1.0,
+            "abstain_recall_ambiguous": 1.0
+          }
+        },
+        "n_rejected": 17,
+        "rejections": {
+          "evidence_not_verbatim": 15,
+          "value_not_in_evidence": 2
+        }
+      },
+      "calls": 100,
+      "parse_errors": 0
+    }
+  }
+}
